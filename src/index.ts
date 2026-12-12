@@ -244,6 +244,26 @@ export class IgniteContainersClient {
     this.signal = options.signal;
   }
 
+  getNetworkPolicy(): Promise<Record<string, unknown>> {
+    return this.request("GET", "/api/v1/network-policy");
+  }
+
+  setNetworkPolicy(policy: Record<string, unknown>): Promise<Record<string, unknown>> {
+    return this.request("PUT", "/api/v1/network-policy", policy);
+  }
+
+  publishConnectDocument(document: Record<string, unknown>): Promise<Record<string, unknown>> {
+    return this.request("POST", "/api/v1/ignite/connect", document);
+  }
+
+  redeemConnectToken(token: string): Promise<Record<string, unknown>> {
+    return this.request(
+      "POST",
+      `/api/v1/ignite/connect/${encodeURIComponent(token)}/redeem`,
+      {},
+    );
+  }
+
   private async request<T>(method: string, path: string, body?: unknown): Promise<T> {
     const headers: Record<string, string> = {
       authorization: `Bearer ${this.apiKey}`,
