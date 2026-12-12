@@ -439,6 +439,7 @@ export interface ProxyNodeStatus {
   node_id: Uuid;
   node_name: string;
   bind_ip: string;
+  bind_ipv6?: string | null;
   enabled: boolean;
   admin_url?: string | null;
   reachable: boolean;
@@ -474,6 +475,7 @@ export interface ProxyNode {
 export interface UpsertProxyNodeRequest {
   admin_url: string;
   bind_ip: string;
+  bind_ipv6?: string | null;
   enabled?: boolean;
 }
 
